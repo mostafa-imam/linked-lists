@@ -39,7 +39,15 @@ class LinkedList {
     }
 
     size() {
+        let counter = 0;
+        let temp = this.head;
 
+        while (temp !== null) {
+            counter++;
+            temp = temp.nextNode;
+        }
+
+        return counter;
     }
 
     head() {
@@ -59,7 +67,16 @@ class LinkedList {
     }
 
     contains(value) {
+        let temp = this.head;
 
+        while (temp !== null) {
+            if (temp.value === value) {
+                return true
+            }
+
+            temp = temp.nextNode;
+        }
+        return false;
     }
 
     findIndex(value) {
@@ -74,9 +91,9 @@ class LinkedList {
 const list = new LinkedList();
 list.append("dog");
 list.append("cat");
-console.log(list);
-
+list.append("rat");
+list.append("hat");
+list.append("cow");
 list.prepend("horse");
-console.log(list.head);
-console.log(list.head.nextNode);
 
+console.log(list.head());
