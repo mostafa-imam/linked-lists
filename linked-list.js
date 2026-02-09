@@ -50,12 +50,26 @@ class LinkedList {
         return counter;
     }
 
-    head() {
+    getHead() {
+        if (this.head === null) {
+            return undefined
+        };
 
+        return this.head.value;
     }
 
     tail() {
+        let temp = this.head;
 
+        if (temp === null) {
+            return undefined
+        }
+
+        while (temp.nextNode !== null) {
+            temp = temp.nextNode;
+        }
+
+        return temp.value;
     }
 
     at(index) {
@@ -89,11 +103,11 @@ class LinkedList {
 }
 
 const list = new LinkedList();
-list.append("dog");
-list.append("cat");
-list.append("rat");
-list.append("hat");
-list.append("cow");
-list.prepend("horse");
+// list.append("dog");
+// list.append("cat");
+// list.append("rat");
+// list.append("hat");
+// list.append("cow");
+// list.prepend("horse");
 
-console.log(list.head());
+console.log(list.tail());
