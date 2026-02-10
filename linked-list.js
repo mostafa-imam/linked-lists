@@ -52,7 +52,7 @@ class LinkedList {
 
     getHead() {
         if (this.head === null) {
-            return undefined
+            return undefined;
         };
 
         return this.head.value;
@@ -62,7 +62,7 @@ class LinkedList {
         let temp = this.head;
 
         if (temp === null) {
-            return undefined
+            return undefined;
         }
 
         while (temp.nextNode !== null) {
@@ -73,7 +73,21 @@ class LinkedList {
     }
 
     at(index) {
+        let counter = 0;
+        let temp = this.head;
 
+        while (temp !== null) {
+
+            if (counter === index) {
+                return temp.value;
+            }
+
+            counter++;
+
+            temp = temp.nextNode;
+        }
+
+        return undefined;
     }
 
     pop() {
@@ -85,11 +99,12 @@ class LinkedList {
 
         while (temp !== null) {
             if (temp.value === value) {
-                return true
+                return true;
             }
 
             temp = temp.nextNode;
         }
+
         return false;
     }
 
@@ -110,4 +125,4 @@ const list = new LinkedList();
 // list.append("cow");
 // list.prepend("horse");
 
-console.log(list.tail());
+console.log(list.at(0));
