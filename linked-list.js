@@ -1,5 +1,5 @@
 import { Node } from "./linked-list-node.js";
-
+export { LinkedList }
 class LinkedList {
 
     constructor() {
