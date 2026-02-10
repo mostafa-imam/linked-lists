@@ -182,17 +182,28 @@ class LinkedList {
             temp = temp.nextNode;
         }
     }
+
+    removeAt(index) {
+        if (index < 0 || index >= this.size()) {
+            throw new RangeError("This is a range error.")
+        }
+
+        if (index === 0) {
+            this.head = this.head.nextNode;
+            return;
+        }
+
+        let counter = 0;
+        let temp = this.head;
+
+        while (temp !== null) {
+            if (index - 1 === counter) {
+                temp.nextNode = temp.nextNode.nextNode;
+                return;
+            };
+
+            counter++;
+            temp = temp.nextNode;
+        };
+    }
 }
-
-const list = new LinkedList();
-
-list.append("dog");
-list.append("cat");
-list.append("parrot");
-list.append("hamster");
-list.append("snake");
-list.append("turtle");
-
-// console.log(list.toString());
-list.insertAt(1, "bird", "hippo");
-console.log(list.toString());
