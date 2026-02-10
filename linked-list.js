@@ -91,7 +91,14 @@ class LinkedList {
     }
 
     pop() {
+        if (this.head === null) {
+            return undefined;
+        }
 
+        let value = this.head.value;
+        let next = this.head.nextNode;
+        this.head = next;
+        return value;
     }
 
     contains(value) {
@@ -109,20 +116,47 @@ class LinkedList {
     }
 
     findIndex(value) {
+        let temp = this.head;
+        let counter = 0;
 
+        while (temp !== null) {
+            if (temp.value === value) {
+                return counter;
+            }
+            counter++;
+            temp = temp.nextNode;
+        }
+
+        return -1;
     }
 
     toString() {
+        let temp = this.head;
 
+        if (temp === null) return "";
+
+        let returned = '';
+
+        while (temp !== null) {
+            returned = returned + this.formatNode(temp.value);
+            temp = temp.nextNode;
+        }
+
+        return returned + 'null';
+    }
+
+    formatNode(value = '') {
+        return `( ${value} ) -> `
     }
 }
 
 const list = new LinkedList();
-// list.append("dog");
-// list.append("cat");
-// list.append("rat");
-// list.append("hat");
-// list.append("cow");
-// list.prepend("horse");
 
-console.log(list.at(0));
+list.append("dog");
+list.append("cat");
+list.append("parrot");
+list.append("hamster");
+list.append("snake");
+list.append("turtle");
+
+console.log(list.toString());
