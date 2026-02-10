@@ -148,6 +148,40 @@ class LinkedList {
     formatNode(value = '') {
         return `( ${value} ) -> `
     }
+
+    insertAt(index, ...values) {
+
+        if (index < 0 || index > this.size()) {
+            throw new RangeError("This is a range error.")
+        }
+
+        if (index === 0) {
+            values.reverse().forEach(v => this.prepend(v));
+            return;
+        }
+
+        let temp = this.head;
+        let counter = 0;
+
+        while (temp !== null) {
+            if (index - 1 === counter) {
+                let tail = temp.nextNode;
+
+                values.forEach(item => {
+                    const node = new Node();
+                    node.value = item;
+                    temp.nextNode = node;
+                    temp = temp.nextNode;
+                });
+
+                temp.nextNode = tail;
+                return;
+            }
+
+            counter++;
+            temp = temp.nextNode;
+        }
+    }
 }
 
 const list = new LinkedList();
@@ -159,4 +193,6 @@ list.append("hamster");
 list.append("snake");
 list.append("turtle");
 
+// console.log(list.toString());
+list.insertAt(1, "bird", "hippo");
 console.log(list.toString());
